@@ -1,4 +1,4 @@
-# Web Prototype: Flask + HashiCorp Vault + PostgreSQL on Docker
+# Web Prototype: Flask + HashiCorp Vault + PostgreSQL on Docker (hello)
 
 A single-run Python prototype hosted on a headless Debian Linux VM. It spins up Docker containers for **PostgreSQL** and **HashiCorp Vault**, serves a web form, encrypts submitted passwords via Vault's Transit Secrets Engine, and stores user records in the database.
 
