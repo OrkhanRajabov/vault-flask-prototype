@@ -68,7 +68,7 @@ Decrypt the latest stored password via HashiCorp Vault:
 
 ```
 CIPHER=$(sudo docker exec proto-db psql -U admin -d prototypedb -t -A -c "SELECT encrypted_password FROM users ORDER BY id DESC LIMIT 1;") && \
-sudo docker exec -e VAULT_ADDR='[http://127.0.0.1:8200](http://127.0.0.1:8200)' -e VAULT_TOKEN='root' proto-vault \
+sudo docker exec -e VAULT_ADDR="http://127.0.0.1:8200" -e VAULT_TOKEN="root" proto-vault \
   vault write -field=plaintext transit/decrypt/user-password-key ciphertext="$CIPHER" | base64 -d && echo
 
 ```
