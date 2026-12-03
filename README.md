@@ -15,7 +15,7 @@ A single-run Python prototype hosted on a headless Debian Linux VM. It spins up 
 
 **3. Record in the database**
 
-![Database row](images/database.png)
+![Database row](images/Database.png)
 
 **4. Decrypted with Vault**
 
