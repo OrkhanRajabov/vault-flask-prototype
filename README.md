@@ -3,7 +3,11 @@
 A single-run Python prototype hosted on a headless Debian Linux VM. It spins up Docker containers for **PostgreSQL** and **HashiCorp Vault**, serves a web form, encrypts submitted passwords via Vault's Transit Secrets Engine, and stores user records in the database.
 
 ---
-
+## How to get the project:
+  ```
+  git clone
+  https://github.com/OrkhanRajabov/vault-flask-prototype.git
+  ```
 ## 1. Architecture & Data Flow
 
 1. **Client Browser (Host Machine):** Connects to the Flask web app via port forwarding (`http://127.0.0.1:5000`).
@@ -24,41 +28,43 @@ A single-run Python prototype hosted on a headless Debian Linux VM. It spins up 
 ```
 ## 3. Prerequisites and Dependencies 
 
-System packages installed on Debian: 
+System packages installed on Debian(Skip this step if the packages are already installed.): 
 ```
 sudo apt update
-sudo apt install -y docker.io python3-pip python3-psycopg2 python3-flask # you can pass this if you have these installed
-sudo systemctl enable --now docker # also this
+sudo apt install -y docker.io python3-pip python3-psycopg2 python3-flask 
+sudo systemctl enable --now docker 
 sudo pip3 install hvac --break-system-packages
 ```
-## 4. VM Network & Port Forwarding setup (pass this if you don't use VM)
+## 4. VM Network & Port Forwarding setup ("Skip this section if you are not using a VM)
 SSH Access: Host Port 2222> Guest Port 22 
-add from network manager in vm settings
+VirtualBox → Settings → Network → Adapter 1 → Advanced → Port Forwarding: Host port 2222 → Guest port 22.
 
+Forward the web app's port to your host, so you can open it in your own browser:
 ``` 
 ssh -p 2222 -L 5000:127.0.0.1:5000 akus@127.0.0.1
 ```
-## 5. Make directions(skip these if you download from github)
+## 5. Create the project folderss(Skip this section if you downloaded from github)
 ```
 mkdir prototype
 cd prototype 
 mkdir templates
 ``` 
-add those two files there 
+Put app.py in prototype/ and index.html in prototype/templates/."
+
 ## 6. Start web server 
 ```
 cd ~/prototype 
 sudo python3 app.py
 ```
 
-# Open http://127.0.0.1:5000 in your browser( or host browser)
+Open http://127.0.0.1:5000 in your browser( or host browser)
 Enter data(Name, Surname, Age, Password)
  
-Once hit submit , the Password will go to hashivault as base64, and enrypted
+After you click Submit, the password is base64-encoded, sent to HashiCorp Vault, and encrypted.
 
-    NOTE: Every time you CTRL+C it resets, and data is erased. 
+    NOTE: Each time app.py starts, the containers are removed and recreated, so previously saved data is erased. 
 
-## 7. Vertification
+## 7. Verification
 View record saved in db
 ```
 sudo docker exec -it proto-db psql -U admin -d prototypedb -c "SELECT * FROM users;"
@@ -72,3 +78,6 @@ sudo docker exec -e VAULT_ADDR="http://127.0.0.1:8200" -e VAULT_TOKEN="root" pro
   vault write -field=plaintext transit/decrypt/user-password-key ciphertext="$CIPHER" | base64 -d && echo
 
 ```
+
+## Note
+  This is a learning prototype. The Vault root token, database password and dev mode are demo values only, and the app is not meant for production use.
